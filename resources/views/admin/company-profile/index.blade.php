@@ -12,29 +12,41 @@
     </div>
 
     @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
     @endif
 
     @if($errors->any())
-        <div class="alert alert-danger">Periksa kembali data yang dimasukkan.</div>
+        <div class="alert alert-danger">
+            Periksa kembali data yang dimasukkan.
+        </div>
     @endif
 
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
+
         <div style="width: 280px; max-width: 100%;">
             <label for="companySearch" class="form-label mb-1">Search</label>
-            <input type="search" id="companySearch" class="form-control"
-                   placeholder="Cari profil perusahaan...">
+            <input
+                type="search"
+                id="companySearch"
+                class="form-control"
+                placeholder="Cari profil perusahaan..."
+            >
         </div>
 
         <a href="{{ route('admin.company-profile.create') }}" class="btn btn-primary">
             + Tambah Profil
         </a>
+
     </div>
 
     <div class="card border-0 shadow-sm">
         <div class="card-body">
+
             <div class="table-responsive">
-                <table id="companyTable" class="table table-hover align-middle mb-0"
+                <table id="companyTable"
+                       class="table table-hover align-middle mb-0"
                        style="width: 100%; min-width: 1500px;">
 
                     <thead class="table-light">
@@ -54,31 +66,53 @@
                     </thead>
 
                     <tbody>
-                        @forelse($companies as $company)
+                        @foreach($companies as $company)
                             <tr>
                                 <td></td>
 
                                 <td>
                                     @if($company->logo)
-                                        <img src="{{ asset('storage/' . $company->logo) }}"
-                                             alt="Logo {{ $company->company_name }}"
-                                             style="width: 90px; height: 90px; object-fit: contain;"
+                                        <img
+                                            src="{{ asset('storage/' . $company->logo) }}"
+                                            alt="Logo {{ $company->company_name }}"
+                                            style="width: 90px; height: 90px; object-fit: contain;"
+                                        >
                                     @else
                                         <span class="text-muted">Tidak ada logo</span>
                                     @endif
                                 </td>
 
-                                <td>{{ $company->company_name }}</td>
-                                <td>{{ $company->tagline ?: '-' }}</td>
-                                <td>{{ $company->about ?: '-' }}</td>
-                                <td>{{ $company->vision ?: '-' }}</td>
-                                <td>{{ $company->mission ?: '-' }}</td>
-                                <td>{{ $company->address ?: '-' }}</td>
+                                <td style="white-space: normal;">
+                                    {{ $company->company_name }}
+                                </td>
+
+                                <td style="white-space: normal;">
+                                    {{ $company->tagline ?: '-' }}
+                                </td>
+
+                                <td style="white-space: normal;">
+                                    {{ $company->about ?: '-' }}
+                                </td>
+
+                                <td style="white-space: normal;">
+                                    {{ $company->vision ?: '-' }}
+                                </td>
+
+                                <td style="white-space: normal;">
+                                    {{ $company->mission ?: '-' }}
+                                </td>
+
+                                <td style="white-space: normal;">
+                                    {{ $company->address ?: '-' }}
+                                </td>
+
                                 <td>{{ $company->email ?: '-' }}</td>
+
                                 <td>{{ $company->phone ?: '-' }}</td>
 
                                 <td>
                                     <div class="d-flex flex-wrap gap-2">
+
                                         <a href="{{ route('admin.company-profile.edit', $company->id) }}"
                                            class="btn btn-warning btn-sm">
                                             Edit
@@ -94,20 +128,16 @@
                                                 Hapus
                                             </button>
                                         </form>
+
                                     </div>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="11" class="text-center text-muted py-4">
-                                    Belum ada data profil perusahaan.
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
 
                 </table>
             </div>
+
         </div>
     </div>
 
@@ -124,7 +154,11 @@
 <script>
 $(document).ready(function () {
 
-    let table = $('#companyTable').DataTable({
+    if ($.fn.DataTable.isDataTable('#companyTable')) {
+        $('#companyTable').DataTable().destroy();
+    }
+
+    const table = $('#companyTable').DataTable({
         pageLength: 5,
         lengthChange: false,
         ordering: true,
@@ -136,8 +170,8 @@ $(document).ready(function () {
         scrollX: true,
 
         language: {
-            zeroRecords: 'Data perusahaan tidak ditemukan',
-            emptyTable: 'Belum ada data profil perusahaan'
+            emptyTable: 'Belum ada data profil perusahaan.',
+            zeroRecords: 'Data perusahaan tidak ditemukan.'
         },
 
         columnDefs: [
@@ -151,20 +185,25 @@ $(document).ready(function () {
         order: [],
 
         drawCallback: function () {
-            let api = this.api();
-            let info = api.page.info();
 
+            const api = this.api();
+            const info = api.page.info();
+
+            // Nomor urut otomatis
             api.column(0, { page: 'current' }).nodes().each(function (cell, i) {
                 cell.innerHTML = info.start + i + 1;
             });
 
+            // Informasi jumlah perusahaan
             $('#companyInfo').text(
-                'Menampilkan ' +
-                (info.recordsDisplay === 0 ? 0 : info.start + 1) +
-                ' sampai ' + info.end +
-                ' dari ' + info.recordsDisplay + ' perusahaan'
+                info.recordsDisplay === 0
+                    ? 'Tidak ada data'
+                    : 'Menampilkan ' + (info.start + 1) +
+                      ' sampai ' + info.end +
+                      ' dari ' + info.recordsDisplay + ' perusahaan'
             );
 
+            // Pagination custom
             let pagination = '';
 
             pagination += `
@@ -199,18 +238,22 @@ $(document).ready(function () {
         }
     });
 
-    $('#companySearch').on('keyup search', function () {
+    // Pencarian profil perusahaan
+    $('#companySearch').on('input search', function () {
         table.search(this.value).draw();
     });
 
+    // Pindah halaman
     $('#companyPagination').on('click', '[data-page]', function () {
         table.page(Number($(this).data('page'))).draw('page');
     });
 
+    // Previous
     $('#companyPagination').on('click', '#companyPrev', function () {
         table.page('previous').draw('page');
     });
 
+    // Next
     $('#companyPagination').on('click', '#companyNext', function () {
         table.page('next').draw('page');
     });

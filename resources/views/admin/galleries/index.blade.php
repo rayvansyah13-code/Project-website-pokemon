@@ -6,7 +6,6 @@
 
 <div class="container-fluid px-0">
 
-    {{-- JUDUL --}}
     <div class="mb-4">
         <h3 class="fw-bold mb-1">Galeri</h3>
         <p class="text-muted mb-0">Kelola koleksi foto Pokémon Store.</p>
@@ -18,7 +17,6 @@
         </div>
     @endif
 
-    {{-- SEARCH DAN TOMBOL TAMBAH --}}
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
 
         <div style="width: 280px; max-width: 100%;">
@@ -37,7 +35,6 @@
 
     </div>
 
-    {{-- TABEL GALERI --}}
     <div class="card border-0 shadow-sm">
         <div class="card-body">
 
@@ -58,7 +55,7 @@
                     </thead>
 
                     <tbody>
-                        @forelse($galleries as $gallery)
+                        @foreach($galleries as $gallery)
                             <tr>
                                 <td></td>
 
@@ -88,6 +85,7 @@
 
                                 <td>
                                     <div class="d-flex flex-wrap gap-2">
+
                                         <a href="{{ route('admin.galleries.edit', $gallery->id) }}"
                                            class="btn btn-warning btn-sm">
                                             Edit
@@ -103,16 +101,11 @@
                                                 Hapus
                                             </button>
                                         </form>
+
                                     </div>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-4">
-                                    Belum ada foto galeri.
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
 
                 </table>
@@ -121,7 +114,6 @@
         </div>
     </div>
 
-    {{-- PAGINATION DI LUAR CARD --}}
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3">
         <div id="galleryInfo" class="text-muted small"></div>
         <div id="galleryPagination"></div>
@@ -135,7 +127,11 @@
 <script>
 $(document).ready(function () {
 
-    let table = $('#galleryTable').DataTable({
+    if ($.fn.DataTable.isDataTable('#galleryTable')) {
+        $('#galleryTable').DataTable().destroy();
+    }
+
+    const table = $('#galleryTable').DataTable({
         pageLength: 5,
         lengthChange: false,
         ordering: true,
@@ -146,8 +142,8 @@ $(document).ready(function () {
         dom: 't',
 
         language: {
-            zeroRecords: 'Data galeri tidak ditemukan',
-            emptyTable: 'Belum ada foto galeri'
+            emptyTable: 'Belum ada foto galeri.',
+            zeroRecords: 'Data galeri tidak ditemukan.'
         },
 
         columnDefs: [
@@ -161,8 +157,8 @@ $(document).ready(function () {
         order: [],
 
         drawCallback: function () {
-            let api = this.api();
-            let info = api.page.info();
+            const api = this.api();
+            const info = api.page.info();
 
             // Nomor urut otomatis
             api.column(0, { page: 'current' }).nodes().each(function (cell, i) {
@@ -171,13 +167,11 @@ $(document).ready(function () {
 
             // Informasi jumlah galeri
             $('#galleryInfo').text(
-                'Menampilkan ' +
-                (info.recordsDisplay === 0 ? 0 : info.start + 1) +
-                ' sampai ' +
-                info.end +
-                ' dari ' +
-                info.recordsDisplay +
-                ' foto'
+                info.recordsDisplay === 0
+                    ? 'Tidak ada data'
+                    : 'Menampilkan ' + (info.start + 1) +
+                      ' sampai ' + info.end +
+                      ' dari ' + info.recordsDisplay + ' foto'
             );
 
             // Pagination custom
@@ -216,7 +210,7 @@ $(document).ready(function () {
     });
 
     // Search galeri
-    $('#gallerySearch').on('keyup search', function () {
+    $('#gallerySearch').on('input search', function () {
         table.search(this.value).draw();
     });
 
