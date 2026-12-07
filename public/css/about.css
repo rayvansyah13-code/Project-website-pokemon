@@ -1,0 +1,230 @@
+
+/* ===== BACKGROUND HALAMAN ===== */
+.luxury-profile {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 48px 20px 65px;
+    background: radial-gradient(ellipse at center, #fffdf7 0%, #f5efdf 100%);
+    color: #10243d;
+}
+
+/* Ornamen dekoratif */
+.luxury-profile::before,
+.luxury-profile::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 24px solid rgba(190, 155, 86, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.luxury-profile::before {
+    top: 180px;
+    left: -130px;
+}
+
+.luxury-profile::after {
+    right: -130px;
+    bottom: 40px;
+}
+
+/* ===== JUDUL HALAMAN ===== */
+.luxury-heading {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.luxury-eyebrow {
+    color: #a7803e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.luxury-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.luxury-heading p {
+    color: #77736c;
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+.luxury-heading-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.luxury-heading-line span {
+    width: 38px;
+    height: 1px;
+    background: #c5a15d;
+}
+
+/* ===== KARTU PROFIL ===== */
+.luxury-card {
+    position: relative;
+    z-index: 1;
+    max-width: 1110px;
+    margin: 0 auto;
+    background: #fffefa;
+    border: 1px solid #dfc17f;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(28, 38, 50, 0.09);
+}
+
+/* ===== BAGIAN LOGO DAN DESKRIPSI ===== */
+.luxury-hero {
+    padding: 24px 30px 25px;
+    text-align: center;
+}
+
+.logo-frame {
+    width: 230px;
+    height: 230px;
+    max-width: 100%;
+    margin: 0 auto 20px;
+    padding: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f3d993, #9b722c, #e9cd83);
+    box-shadow: 0 8px 24px rgba(139, 102, 40, 0.22);
+}
+
+.luxury-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid #f6e5b5;
+}
+
+.luxury-category {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #a7803e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.luxury-category span {
+    width: 32px;
+    height: 1px;
+    background: #c5a15d;
+}
+
+.luxury-hero h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 40px);
+    font-weight: 700;
+    margin: 5px 0 12px;
+}
+
+.luxury-description {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #716e68;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.luxury-motto {
+    margin: 16px 0 0;
+    color: #b18845;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* ===== TIGA BAGIAN INFORMASI ===== */
+.luxury-details {
+    border-top: 1px solid #eadbb9;
+}
+
+.luxury-item {
+    height: 100%;
+    padding: 24px 28px 30px;
+    text-align: center;
+}
+
+.luxury-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8cc86, #a77b32);
+    color: white;
+    font-size: 21px;
+    box-shadow: 0 4px 12px rgba(167, 123, 50, 0.2);
+}
+
+.luxury-item h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.luxury-item p {
+    color: #716e68;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Garis pemisah antarkolom */
+@media (min-width: 768px) {
+    .luxury-item + .luxury-item {
+        border-left: 1px solid #eadbb9;
+    }
+}
+
+/* ===== RESPONSIVE UNTUK HP ===== */
+@media (max-width: 767px) {
+    .luxury-profile {
+        padding: 35px 14px 45px;
+    }
+
+    .luxury-hero {
+        padding: 30px 18px;
+    }
+
+    .logo-frame {
+        width: 210px;
+        height: 210px;
+    }
+
+    .luxury-category {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .luxury-item + .luxury-item {
+        border-left: none;
+        border-top: 1px solid #eadbb9;
+    }
+}

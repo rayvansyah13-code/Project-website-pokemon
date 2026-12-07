@@ -7,13 +7,14 @@ use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
-    //
-    public function index()
-    {
-        $projects = Project::all();
+    
+public function index()
+{
+    $projects = Project::where('kategori', 'pokemon')
+        ->paginate(5);
 
-        return view('page.project', compact('projects'));
-    }
+    return view('page.project', compact('projects'));
+}
 
     public function show($id)
     {

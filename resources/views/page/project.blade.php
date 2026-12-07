@@ -1,48 +1,74 @@
-@extends('layout.app')     
-@section('title', 'Project')
+@extends('layout.app')
+
+@section('title', 'Katalog Pokémon')
 @section('content')
 
-<div class="container mt-5">
-    <div class="mb-4 text-center">
-        <h2 class="fw-bold">Portofolio Project</h2>
-        <p class="text-muted">Daftar project mahasiswa Universitas Pamulang</p>
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Koleksi Booster Pack Pokemon</h2>
+        <p class="text-muted">
+            Temukan booster pack Pokemon favoritmu.
+        </p>
     </div>
-    <div class="row justify-content-center g-4">
-        @foreach ($projects as $project)
-        <div class="col-md-4">
-            <div class="card">
 
-                <img src="{{ asset('images/' . $project->image) }}"
-                     alt="{{ $project->name }}"
-                     class="card-img-top"
-                     style="height: 200px; object-fit: cover;">
-                <div class="card-body">
-                    <span class="badge {{ $project->status === 'Selesai' ? 'bg-success' : 'bg-warning' }}">
-                        {{ $project->status }}
-                    </span>
-                    <h5 class="card-title">
-                        {{ $project->tittle }}
-                    </h5>
-                    <p class="card-text">
-                        {{ Str::limit($project->description, 50) }}
-                    </p>
-                </div>
-                <div class="card-footer bg-white border-0 pb-3">
+    <div class="row row-cols-1 row-cols-md-5 g-4">
+        @forelse ($projects as $project)
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img
+                        src="{{ asset('images/' . $project->image) }}"
+                        class="card-img-top"
+                        alt="{{ $project->title }}"
+                        style="height: 200px; object-fit: contain;"
+                    >
 
-                    <div class="mb-2">
-                        <small class="text-muted">
-                            Tech: {{ $project->teknologi }}
-                        </small>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="fw-bold">
+                            {{ $project->title }}
+                        </h6>
+
+                        <p class="text-muted small">
+                            {{ $project->description }}
+                        </p>
+
+                        <h5 class="text-danger fw-bold mt-auto">
+                            Rp{{ number_format($project->price, 0, ',', '.') }}
+                        </h5>
+
+                        <p class="small mb-3">
+                            Stok: {{ $project->stock }} pack
+                        </p>
+
+                        <a
+                            href="{{ route('project.show', $project->id) }}"
+                            class="btn btn-primary w-100"
+                        >
+                            Lihat Detail
+                        </a>
                     </div>
-
-                    <a href="{{ route('project.show', $project->id) }}"
-                       class="btn btn-primary w-100">
-                        Lihat Detail
-                    </a>
                 </div>
             </div>
-        </div>
-        @endforeach
+        @empty
+            <div class="col-12 text-center">
+                <p>Belum ada produk booster pack.</p>
+            </div>
+        @endforelse
+    </div>
+
+    {{-- Navigasi halaman --}}
+    <div class="d-flex justify-content-center gap-4 mt-4">
+        @if ($projects->onFirstPage())
+            <span class="text-muted">Previous</span>
+        @else
+            <a href="{{ $projects->previousPageUrl() }}">Previous</a>
+        @endif
+
+        @if ($projects->hasMorePages())
+            <a href="{{ $projects->nextPageUrl() }}">Next</a>
+        @else
+            <span class="text-muted">Next</span>
+        @endif
     </div>
 </div>
+
 @endsection

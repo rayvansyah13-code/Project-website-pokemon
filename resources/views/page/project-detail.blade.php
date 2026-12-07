@@ -19,17 +19,12 @@
         </div>
         <div class="col-md-5">
             <div class="card h-100 ">
-                <h5 class="card-title">Detail Project</h5>
+                <h5 class="card-title">Detail Produk</h5>
                 <div class="card-body">
-                    <span
-                        class="badge {{ $project->status === 'Selesai' ? 'bg-success' : 'bg-warning' }}">{{ $project->status }}</span>
                     <h5 class="card-title">{{ $project->title }}</h5>
                     <p class="card-text">{{ $project->description }}</p>
                 </div>
                 <div class="card-footer bg-white border-0 pb-3">
-                    <div class="mb-2">
-                        <small class="text-muted">Tech: {{ $project->teknologi }}</small>
-                    </div>
                 </div>
             </div>
         </div>

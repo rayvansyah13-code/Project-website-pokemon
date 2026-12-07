@@ -1,0 +1,35 @@
+.admin-login-wrapper {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background: #f5f6fa;
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.admin-login-card h2 {
+    color: #202b50;
+}
+
+.admin-login-card .form-control {
+    min-height: 45px;
+}
+
+.admin-login-card .btn-primary {
+    min-height: 45px;
+    background: #263b78;
+    border-color: #263b78;
+}
+
+.admin-login-card .btn-primary:hover {
+    background: #1c2c5b;
+}

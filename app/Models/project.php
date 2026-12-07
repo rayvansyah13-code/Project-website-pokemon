@@ -14,5 +14,8 @@ class Project extends Model
         'teknologi',
         'image',
         'status',
+        'kategori',
+        'price',
+        'stock',
     ];
 }

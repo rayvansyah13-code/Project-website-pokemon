@@ -1,0 +1,327 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6fb;
+    font-family: Arial, sans-serif;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #14233f;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+}
+
+.sidebar-brand {
+    padding: 10px 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.sidebar-brand h4 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f5d77a;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #aab7d0;
+}
+
+.menu-label {
+    color: #91a0bb;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 10px 12px;
+    letter-spacing: 1px;
+}
+
+.menu-link {
+    display: block;
+    color: #dce4f2;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.menu-link span {
+    margin-right: 10px;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: #263e68;
+    color: #f5d77a;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 15px;
+}
+
+.logout-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #ff9292;
+    text-align: left;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.logout-link:hover {
+    background: rgba(255,255,255,.08);
+}
+
+/* MAIN CONTENT */
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid #e5e8ef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.admin-topbar h5 {
+    margin: 0;
+    font-weight: bold;
+    color: #14233f;
+}
+
+.admin-topbar small {
+    color: #8791a5;
+}
+
+.admin-profile {
+    background: #eaf0fc;
+    color: #263e68;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.admin-content {
+    padding: 30px;
+}
+
+/* DATATABLES */
+.dataTables_wrapper {
+    width: 100%;
+}
+
+/* Search di sebelah kiri atas tabel */
+.dataTables_wrapper .dataTables_filter {
+    float: left !important;
+    text-align: left !important;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.dataTables_wrapper .dataTables_filter label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+    width: 220px;
+    max-width: 100%;
+    margin-left: 0 !important;
+    padding: 7px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    outline: none;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13,110,253,.15);
+}
+
+/* Informasi jumlah data */
+.dataTables_wrapper .dataTables_info {
+    float: left;
+    padding-top: 18px;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+/* Pagination */
+.dataTables_wrapper .dataTables_paginate {
+    float: right !important;
+    text-align: right !important;
+    padding-top: 12px;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 6px 12px !important;
+    margin-left: 3px !important;
+    border-radius: 5px !important;
+    border: 1px solid #dee2e6 !important;
+    background: white !important;
+    color: #263e68 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #263e68 !important;
+    color: white !important;
+    border-color: #263e68 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #eaf0fc !important;
+    color: #14233f !important;
+    border-color: #263e68 !important;
+}
+
+/* Menghilangkan elemen pilihan jumlah data */
+.dataTables_wrapper .dataTables_length {
+    display: none;
+}
+
+.dataTables_wrapper::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 190px;
+        padding: 15px 8px;
+    }
+
+    .admin-content {
+        padding: 18px;
+    }
+
+    .admin-topbar {
+        padding: 0 15px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        width: 170px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        float: left !important;
+        margin-top: 10px;
+    }
+}
+
+/* PAKSA POSISI SEARCH DI KIRI */
+#produkTable_wrapper .dataTables_filter {
+    float: none !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    width: 100% !important;
+    margin: 0 0 15px 0 !important;
+}
+
+#produkTable_wrapper .dataTables_filter label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin: 0 !important;
+}
+
+#produkTable_wrapper .dataTables_filter input {
+    margin: 0 !important;
+    width: 220px !important;
+}
+
+/* CUSTOM SEARCH PRODUK */
+#customSearch {
+    width: 280px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#customSearch:focus {
+    border-color: #86b7fe;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, .15);
+}
+
+/* CUSTOM PAGINATION PRODUK */
+#customPagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+#customPagination button {
+    min-width: 36px;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* INFORMASI JUMLAH PRODUK */
+#customInfo {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    #customSearch {
+        width: 100%;
+    }
+
+    #customPagination {
+        justify-content: flex-start;
+    }
+}
+
+/* SEMBUNYIKAN KONTROL BAWAAN DATATABLES */
+#produkTable_wrapper .dataTables_paginate,
+#produkTable_wrapper .dataTables_info,
+#produkTable_wrapper .dataTables_filter,
+#produkTable_wrapper .dataTables_length {
+    display: none !important;
+}
+
+/* POSISI PAGINATION CUSTOM DI BAWAH TABEL */
+#customPagination {
+    display: flex !important;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 15px;
+}

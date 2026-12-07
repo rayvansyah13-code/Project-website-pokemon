@@ -1,0 +1,186 @@
+
+/* =================================
+   POKEMON STORE - CARA BELANJA
+================================= */
+
+.cara-belanja {
+    --navy: #10243c;
+    --cream: #f7f3eb;
+    --gold: #d7b36a;
+    --text: #26364a;
+
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100%;
+    padding: 45px 0 60px;
+}
+
+/* Banner utama */
+
+.cara-belanja .belanja-hero {
+    background: var(--navy);
+    color: #fffaf0;
+    padding: 45px 35px;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 45px;
+}
+
+.cara-belanja .label-atas {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.cara-belanja .belanja-hero h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cara-belanja .belanja-hero p {
+    max-width: 620px;
+    color: #e3e7ed;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Bagian panduan */
+
+.cara-belanja .panduan-section {
+    margin-bottom: 40px;
+}
+
+.cara-belanja .panduan-section h2,
+.cara-belanja .info-belanja h2 {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.cara-belanja .deskripsi-section {
+    color: #697384;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.cara-belanja .panduan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Kartu langkah pembelian */
+
+.cara-belanja .panduan-card {
+    background: #fffdf9;
+    border: 1px solid #e5ddcf;
+    border-top: 3px solid var(--gold);
+    padding: 23px 20px;
+    border-radius: 5px;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.cara-belanja .panduan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(211, 91, 121, 0.09);
+}
+
+.cara-belanja .nomor-langkah {
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.cara-belanja .panduan-card h3 {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cara-belanja .panduan-card p {
+    color: #697384;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Informasi pembelian */
+
+.cara-belanja .info-belanja {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 28px;
+    background: #eee6d8;
+    border: 1px solid #e5ddcf;
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+}
+
+.cara-belanja .info-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--navy);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+.cara-belanja .info-text h2 {
+    font-size: 23px;
+}
+
+.cara-belanja .info-text p {
+    color: #536071;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* Tampilan tablet */
+
+@media (max-width: 992px) {
+    .cara-belanja .panduan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tampilan HP */
+
+@media (max-width: 576px) {
+    .cara-belanja {
+        padding-top: 30px;
+    }
+
+    .cara-belanja .belanja-hero {
+        padding: 30px 22px;
+        margin-bottom: 35px;
+    }
+
+    .cara-belanja .panduan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cara-belanja .panduan-section h2,
+    .cara-belanja .info-belanja h2 {
+        font-size: 23px;
+    }
+
+    .cara-belanja .info-belanja {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+}
