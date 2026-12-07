@@ -55,7 +55,7 @@
                     </thead>
 
                     <tbody>
-                        @forelse($articles as $article)
+                        @foreach($articles as $article)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
 
@@ -89,6 +89,7 @@
 
                                 <td>
                                     <div class="d-flex flex-wrap gap-2">
+
                                         <a href="{{ route('admin.articles.edit', $article->id) }}"
                                            class="btn btn-warning btn-sm">
                                             Edit
@@ -104,16 +105,11 @@
                                                 Hapus
                                             </button>
                                         </form>
+
                                     </div>
                                 </td>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center text-muted py-4">
-                                    Belum ada artikel.
-                                </td>
-                            </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
 
                 </table>
@@ -135,6 +131,10 @@
 <script>
 $(document).ready(function () {
 
+    if ($.fn.DataTable.isDataTable('#articleTable')) {
+        $('#articleTable').DataTable().destroy();
+    }
+
     const table = $('#articleTable').DataTable({
         pageLength: 5,
         lengthChange: false,
@@ -151,10 +151,14 @@ $(document).ready(function () {
         },
 
         columnDefs: [
-            { orderable: false, targets: [0, 1, 5] }
+            {
+                orderable: false,
+                targets: [0, 1, 5]
+            }
         ],
 
         drawCallback: function () {
+
             const api = this.api();
             const info = api.page.info();
 
@@ -205,6 +209,7 @@ $(document).ready(function () {
             $('.article-page').on('click', function () {
                 api.page(parseInt($(this).data('page'))).draw('page');
             });
+
         }
     });
 
