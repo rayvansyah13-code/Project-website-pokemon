@@ -9,6 +9,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 // HALAMAN UTAMA
 Route::get('/', function () {
@@ -44,6 +45,18 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('admin')
     ->name('logout');
+
+// MENAMPILKAN LOGO PERUSAHAAN
+Route::get('/company-logo/{filename}', function ($filename) {
+    $path = 'company/' . basename($filename);
+
+    if (!Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+
+    return Storage::disk('public')->response($path);
+})->where('filename', '[A-Za-z0-9._-]+')
+  ->name('company.logo');
 
 // ADMIN
 Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {

@@ -127,10 +127,10 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Logo Saat Ini</label>
                             <div>
-                                <img src="{{ asset('storage/' . $company->logo) }}"
-                                     alt="Logo Perusahaan"
-                                     style="width: 120px; height: 120px; object-fit: contain;"
-                                     class="border rounded p-2">
+                                <img src="{{ route('company.logo', ['filename' => basename($company->logo)]) }}"
+                                alt="Logo Perusahaan"
+                                style="width: 120px; height: 120px; object-fit: contain;"
+                                class="border rounded p-2">
                             </div>
                         </div>
                     @endif

@@ -72,11 +72,11 @@
 
                                 <td>
                                     @if($company->logo)
-                                        <img
-                                            src="{{ asset('storage/' . $company->logo) }}"
-                                            alt="Logo {{ $company->company_name }}"
-                                            style="width: 90px; height: 90px; object-fit: contain;"
-                                        >
+                                       <img 
+                                       src="{{ route('company.logo', ['filename' => basename($company->logo)]) }}"
+                                       alt="Logo {{ $company->company_name }}"
+                                       style="width: 90px; height: 90px; object-fit: contain;"
+                                       >
                                     @else
                                         <span class="text-muted">Tidak ada logo</span>
                                     @endif
